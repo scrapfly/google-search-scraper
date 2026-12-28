@@ -31,6 +31,14 @@ class Example:
             raise TypeError("Inspect keyword expansion before updating the example")
         inspect.Signature(params).bind(*call.args, **{kw.arg: kw.value for kw in call.keywords if kw.arg})
 
+    @staticmethod
+    def signature(function: ast.FunctionDef | ast.AsyncFunctionDef) -> dict:
+        args = function.args
+        return {
+            "async": isinstance(function, ast.AsyncFunctionDef),
+            "parameters": [arg.arg for arg in args.posonlyargs + args.args + args.kwonlyargs],
+        }
+
     @classmethod
     def describe(cls) -> dict:
         module = ast.parse((cls.ROOT / (cls.MODULE + ".py")).read_text(encoding="utf-8"))
@@ -45,9 +53,8 @@ class Example:
             if not isinstance(node.func.value, ast.Name) or node.func.value.id != cls.MODULE:
                 continue
             function = functions[node.func.attr]
-            args = function.args
-            cls.bind(args, node)
-            calls[function.name] = [arg.arg for arg in args.posonlyargs + args.args + args.kwonlyargs]
+            cls.bind(function.args, node)
+            calls[function.name] = cls.signature(function)
         return calls
 
 
