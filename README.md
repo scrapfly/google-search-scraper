@@ -51,7 +51,7 @@ Each JSON Schema lists common fields. A page may omit some of them.
       "position": {"type": "integer"},
       "title": {"type": "string"},
       "url": {"type": "string"},
-      "origin": {"type": "string"},
+      "origin": {"type": ["string", "null"]},
       "domain": {"type": "string"},
       "description": {"type": ["string", "null"]},
       "date": {"type": ["string", "null"]}
@@ -108,11 +108,11 @@ Place URLs for `scrape_google_map_places`.
     "type": "object",
     "properties": {
       "name": {"type": "string"},
-      "category": {"type": "string"},
+      "category": {"type": ["string", "null"]},
       "address": {"type": ["string", "null"]},
       "website": {"type": ["string", "null"]},
       "phone": {"type": ["string", "null"]},
-      "review_count": {"type": "string"},
+      "review_count": {"type": ["string", "null"]},
       "stars": {"type": "string"},
       "5_stars": {"type": "string"},
       "4_stars": {"type": "string"},
