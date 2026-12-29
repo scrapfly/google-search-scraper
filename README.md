@@ -9,7 +9,7 @@
 
 Use `scrape_serp` for ranked results and `scrape_keywords` for suggestions. For local searches, start with `find_google_map_places` and pass the place URLs to `scrape_google_map_places`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-google) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/google-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-google) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/google-scraper.md)
 
 ## Choose a function
 
@@ -35,6 +35,111 @@ poetry run python run.py scrape_serp '{"query": "QUERY", "max_pages": 1}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_serp`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "position": {"type": "integer"},
+      "title": {"type": "string"},
+      "url": {"type": "string"},
+      "origin": {"type": "string"},
+      "domain": {"type": "string"},
+      "description": {"type": ["string", "null"]},
+      "date": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>find_google_map_places</code> · place URLs</summary>
+
+Place URLs for `scrape_google_map_places`.
+
+```json
+{"type": "array", "items": {"type": "string"}}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_ai_mode</code> · query, answer, sources, captured_at</summary>
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "query": {"type": "string"},
+    "answer": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string"},
+          "url": {"type": "string"},
+          "snippet": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "captured_at": {"type": "string"}
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_google_map_places</code> · name, category, address, website</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": {"type": "string"},
+      "category": {"type": "string"},
+      "address": {"type": ["string", "null"]},
+      "website": {"type": ["string", "null"]},
+      "phone": {"type": ["string", "null"]},
+      "review_count": {"type": "string"},
+      "stars": {"type": "string"},
+      "5_stars": {"type": "string"},
+      "4_stars": {"type": "string"},
+      "3_stars": {"type": "string"},
+      "2_stars": {"type": "string"},
+      "1_stars": {"type": "string"}
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_keywords</code> · related_search, people_ask_for</summary>
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "related_search": {"type": "array", "items": {"type": "string"}},
+    "people_ask_for": {"type": "array", "items": {"type": "string"}}
+  }
+}
+```
+
+</details>
 
 ## Source
 
